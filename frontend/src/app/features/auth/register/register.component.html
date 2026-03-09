@@ -1,0 +1,59 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="brand">
+            <div class="logo"></div>
+            <h2>PlannerEasy</h2>
+        </div>
+
+        <h1>Criar Conta</h1>
+        <p class="subtitle">Join us and take control of your finances today.</p>
+
+        <form class="auth-form" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="name">Nome Completo</label>
+                <input type="text" id="name" name="name" [(ngModel)]="registerData.name" placeholder="John Doe"
+                    required />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Endereço de E-mail</label>
+                <input type="email" id="email" name="email" [(ngModel)]="registerData.email"
+                    placeholder="you@example.com" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input type="password" id="password" name="password" [(ngModel)]="registerData.password"
+                    placeholder="Create a strong password" required />
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirmar Senha</label>
+                <input type="password" id="confirmPassword" name="confirmPassword"
+                    [(ngModel)]="registerData.confirmPassword" placeholder="Repeat your password" required />
+            </div>
+
+            <div *ngIf="errorMessage" class="error-message"
+                style="color: #ef4444; font-size: 0.9rem; margin-top: 0.5rem;">
+                {{ errorMessage }}
+            </div>
+
+            <button type="submit" class="btn-primary" style="margin-top: 1rem;" [disabled]="isLoading">
+                {{ isLoading ? 'Criando Conta...' : 'Criar Conta' }}
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Já tem uma conta? <a routerLink="/login">Entrar</a></p>
+        </div>
+    </div>
+
+    <div class="auth-illustration">
+        <div class="glass-orb orb-1" style="background: rgba(168, 85, 247, 0.4); top: 20%; right: -50px;"></div>
+        <div class="glass-orb orb-2" style="background: rgba(99, 102, 241, 0.4); bottom: -50px; left: 20%;"></div>
+        <div class="glass-panel">
+            <h3>Sua jornada financeira começa aqui</h3>
+            <p>Defina limites, categorize despesas e acompanhe seu progresso em tempo real.</p>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,169 @@
+<div class="planner-dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="nav-menu">
+            <a routerLink="/dashboard" class="nav-item">
+                <span class="icon">⌂</span> Dashboard
+            </a>
+            <a routerLink="/transactions" class="nav-item active">
+                <span class="icon">⇄</span> Transações
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⏱</span> Orçamentos
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⚠</span> Dívidas
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">◎</span> Metas
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">👥</span> Família
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⊕</span> Cadastro
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">💬</span> WhatsApp
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">👤</span> Perfil
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="left-section">
+                <button class="menu-toggle">☰</button>
+                <div class="brand-text">PlannerFin</div>
+            </div>
+            <div class="right-section">
+                <button class="icon-btn notif">🔔<span class="badge">1</span></button>
+                <button class="icon-btn">⚙️</button>
+                <div class="avatar" (click)="logout()" title="Sair">{{ userProfile?.name?.charAt(0) || 'U' }}</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Body (Reused classes for layout) -->
+        <div class="dashboard-body">
+
+            <!-- Greeting -->
+            <div class="greeting-section">
+                <div class="texts">
+                    <h1>Transações</h1>
+                    <p>Gerencie todas as suas entradas e saídas de forma detalhada.</p>
+                </div>
+                <div class="actions">
+                    <button *ngIf="selectedIds.length > 0" class="filter-btn"
+                        style="background:var(--red); color:#fff; border:none; cursor:pointer; font-weight: 600;"
+                        (click)="deleteSelected()">
+                        🗑 Excluir ({{ selectedIds.length }})
+                    </button>
+                    <button class="filter-btn"
+                        style="cursor:pointer; border: 1px solid var(--border-light); display:inline-flex; align-items:center;"
+                        (click)="openTransactionModal()">+ Nova Transação</button>
+                    <label class="filter-btn"
+                        style="cursor:pointer; border: 1px solid var(--border-light); display:inline-flex; align-items:center;">
+                        📁 Importar CSV
+                        <input type="file" hidden accept=".csv" (change)="onFileSelected($event)" />
+                    </label>
+                </div>
+            </div>
+
+            <div class="transactions-card full-width-card">
+                <div class="card-top">
+                    <div class="title-with-icon">Todas as Transações <span>ⓘ</span></div>
+                </div>
+
+                <div class="tx-list">
+                    <!-- Headings -->
+                    <div class="tx-item list-header" *ngIf="transactions.length > 0">
+                        <div class="tx-checkbox-wrap"></div>
+                        <div class="tx-info"><span class="header-label">Descrição</span></div>
+                        <div class="tx-date-col"><span class="header-label">Data</span></div>
+                        <div class="tx-status-col"><span class="header-label">Status</span></div>
+                        <div class="tx-amount"><span class="header-label">Valor</span></div>
+                    </div>
+
+                    <div class="tx-item" *ngFor="let tx of transactions">
+                        <div class="tx-checkbox-wrap">
+                            <input type="checkbox" [checked]="selectedIds.includes(tx.id)"
+                                (change)="toggleSelection(tx.id)" />
+                        </div>
+                        <div class="tx-avatar" [ngClass]="tx.type === 'EXPENSE' ? 'red' : 'green'">{{
+                            tx.description.charAt(0) | uppercase }}</div>
+                        <div class="tx-info">
+                            <div class="tx-title">{{ tx.description }}</div>
+                            <div class="tx-subtitle">{{ tx.paymentMethod === 'CREDIT_CARD' ? 'Cartão de Crédito' :
+                                (tx.paymentMethod === 'PIX' ? 'Pix' : (tx.paymentMethod === 'DEBIT' ? 'Débito' :
+                                'Dinheiro')) }}</div>
+                        </div>
+                        <div class="tx-date-col">
+                            {{ tx.date | date:'dd/MM/yyyy' }}
+                        </div>
+                        <div class="tx-status-col">
+                            <span [ngClass]="tx.status === 'COMPLETED' ? 'status-pago' : 'status-pendente'">
+                                {{ tx.status === 'COMPLETED' ? '↗ Pago' : '⏱ Pendente' }}
+                            </span>
+                        </div>
+                        <div class="tx-amount" [class.negative]="tx.type === 'EXPENSE'">
+                            {{ tx.type === 'EXPENSE' ? '-' : '' }}{{ tx.amount | currency:'BRL':'symbol':'1.2-2' }}
+                        </div>
+                    </div>
+
+                    <div *ngIf="transactions.length === 0"
+                        style="padding: 2rem; text-align:center; color: var(--text-muted)">
+                        Nenhuma transação encontrada.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nova Transação -->
+<div class="modal-overlay" *ngIf="isModalOpen">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Nova Transação</h3>
+            <button class="close-btn" (click)="closeTransactionModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Descrição</label>
+                <input type="text" [(ngModel)]="newTx.description" placeholder="Ex: Mercado" />
+            </div>
+            <div class="form-group">
+                <label>Valor (R$)</label>
+                <input type="number" [(ngModel)]="newTx.amount" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+                <label>Tipo</label>
+                <select [(ngModel)]="newTx.type">
+                    <option value="EXPENSE">Despesa</option>
+                    <option value="INCOME">Receita</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Data</label>
+                <input type="date" [(ngModel)]="newTx.date" />
+            </div>
+            <div class="form-group">
+                <label>Método de Pagamento</label>
+                <select [(ngModel)]="newTx.paymentMethod">
+                    <option value="CREDIT_CARD">Cartão de Crédito</option>
+                    <option value="DEBIT">Débito</option>
+                    <option value="CASH">Dinheiro</option>
+                    <option value="PIX">Pix</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" (click)="closeTransactionModal()">Cancelar</button>
+            <button class="btn-save" (click)="saveTransaction()">Salvar</button>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,238 @@
+<div class="planner-dashboard">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <nav class="nav-menu">
+            <a routerLink="/dashboard" class="nav-item active">
+                <span class="icon">⌂</span> Dashboard
+            </a>
+            <a routerLink="/transactions" class="nav-item">
+                <span class="icon">⇄</span> Transações
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⏱</span> Orçamentos
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⚠</span> Dívidas
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">◎</span> Metas
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">👥</span> Família
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">⊕</span> Cadastro
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">💬</span> WhatsApp
+            </a>
+            <a href="#" class="nav-item">
+                <span class="icon">👤</span> Perfil
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <div class="left-section">
+                <button class="menu-toggle">☰</button>
+                <div class="brand-text">PlannerFin</div>
+            </div>
+            <div class="right-section">
+                <button class="icon-btn notif">🔔<span class="badge">1</span></button>
+                <button class="icon-btn">⚙️</button>
+                <div class="avatar" (click)="logout()" title="Sair">{{ userProfile?.name?.charAt(0) || 'U' }}</div>
+            </div>
+        </header>
+
+        <!-- Dashboard Body -->
+        <div class="dashboard-body">
+
+            <!-- Greeting -->
+            <div class="greeting-section">
+                <div class="texts">
+                    <h1>Olá, {{ userProfile?.name ? (userProfile.name.split(' ')[0] | titlecase) : 'Usuário' }}! 👋</h1>
+                    <p>Bem-vindo de volta! Aqui está um resumo das suas finanças.</p>
+                </div>
+                <div class="actions">
+                    <button class="icon-btn-small">👁️</button>
+                    <div class="toggle-group">
+                        <button class="toggle-btn active">🏦 Conta</button>
+                        <button class="toggle-btn">💳 Crédito</button>
+                    </div>
+                    <button class="filter-btn">⏳ Período: Este Mês</button>
+
+                </div>
+            </div>
+
+            <!-- Metrics -->
+            <div class="metrics-row">
+                <div class="metric-card">
+                    <div class="card-header">
+                        <div class="icon-box blue">💲</div>
+                        <span class="badge positive">+100.0%</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="label">Saldo</span>
+                        <h2 class="amount">R$ 4.275,00</h2>
+                        <span class="subtext blue-text">Saldo Total: R$ 4.275,00</span>
+                    </div>
+                    <!-- decorative cat placeholder info -->
+                    <div class="illustration cat-placeholder">🐈</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="card-header">
+                        <div class="icon-box green">↗</div>
+                        <span class="badge positive">+100.0%</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="label">Receitas</span>
+                        <h2 class="amount">R$ 5.000,00</h2>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="card-header">
+                        <div class="icon-box red">↘</div>
+                        <span class="badge positive">+100.0%</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="label">Despesas</span>
+                        <h2 class="amount">{{ totalExpenses | currency:'BRL':'symbol':'1.2-2' }}</h2>
+                        <span class="subtext orange-bg">Pendente: R$ 0,00</span>
+                    </div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="card-header">
+                        <div class="icon-box purple">💳</div>
+                        <span class="badge neutral">+0.0%</span>
+                    </div>
+                    <div class="card-body">
+                        <span class="label">Cartões</span>
+                        <h2 class="amount">R$ 0,00</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Area -->
+            <div class="bottom-grid">
+                <!-- Chart Area -->
+                <div class="chart-card">
+                    <div class="card-top">
+                        <div class="title-with-icon">Fluxo de Caixa <span>ⓘ</span></div>
+                        <div class="chart-toggles">
+                            <button class="active">Ano</button>
+                            <button>Mês</button>
+                        </div>
+                    </div>
+                    <div class="chart-controls">
+                        <div class="type-toggles">
+                            <button class="active">Área</button>
+                            <button>Linha</button>
+                            <button>Barra</button>
+                        </div>
+                        <select class="year-select">
+                            <option>2026</option>
+                        </select>
+                    </div>
+                    <div class="chart-legend">
+                        <span class="legend-item"><span class="dot green"></span> Receitas</span>
+                        <span class="legend-item"><span class="dot red"></span> Despesas</span>
+                    </div>
+                    <div class="chart-placeholder">
+                        <!-- Custom CSS shape to simulate an area chart -->
+                        <div class="area-shape"></div>
+                        <div class="x-axis">
+                            <span>jan</span><span>fev</span><span>mar</span><span>abr</span><span>mai</span><span>jun</span><span>jul</span><span>ago</span><span>set</span><span>out</span><span>nov</span><span>dez</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="transactions-card">
+                    <div class="card-top" style="align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+                        <div class="title-with-icon">Transações Recentes <span>ⓘ</span></div>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button
+                                style="background:var(--brand-green); color:#fff; border:none; border-radius: 6px; padding: 6px 12px; font-size: 0.85rem; font-weight: 500; cursor:pointer;"
+                                (click)="openTransactionModal()">+ Nova Transação</button>
+                        </div>
+                    </div>
+
+                    <div class="tx-list">
+                        <div class="tx-item" *ngFor="let tx of transactions.slice(0, 5)">
+                            <div class="tx-avatar" [ngClass]="tx.type === 'EXPENSE' ? 'red' : 'green'">{{
+                                tx.description.charAt(0) | uppercase }}</div>
+                            <div class="tx-info">
+                                <div class="tx-title">{{ tx.description }}</div>
+                                <div class="tx-date">{{ tx.date | date:'dd/MM/yyyy' }} •
+                                    <span [ngClass]="tx.status === 'COMPLETED' ? 'status-pago' : 'status-pendente'">
+                                        {{ tx.status === 'COMPLETED' ? '↗ Pago' : '⏱ Pendente' }}
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="tx-amount" [class.negative]="tx.type === 'EXPENSE'">
+                                {{ tx.type === 'EXPENSE' ? '-' : '' }}{{ tx.amount | currency:'BRL':'symbol':'1.2-2' }}
+                            </div>
+                        </div>
+
+                        <div *ngIf="transactions.length === 0"
+                            style="padding: 1rem; text-align:center; color: var(--text-muted)">
+                            Nenhuma transação encontrada.
+                        </div>
+                    </div>
+
+                    <a href="#" class="view-all">Ver todas as transações →</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nova Transação -->
+<div class="modal-overlay" *ngIf="isModalOpen">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Nova Transação</h3>
+            <button class="close-btn" (click)="closeTransactionModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label>Descrição</label>
+                <input type="text" [(ngModel)]="newTx.description" placeholder="Ex: Mercado" />
+            </div>
+            <div class="form-group">
+                <label>Valor (R$)</label>
+                <input type="number" [(ngModel)]="newTx.amount" placeholder="0.00" />
+            </div>
+            <div class="form-group">
+                <label>Tipo</label>
+                <select [(ngModel)]="newTx.type">
+                    <option value="EXPENSE">Despesa</option>
+                    <option value="INCOME">Receita</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Data</label>
+                <input type="date" [(ngModel)]="newTx.date" />
+            </div>
+            <div class="form-group">
+                <label>Método de Pagamento</label>
+                <select [(ngModel)]="newTx.paymentMethod">
+                    <option value="CREDIT_CARD">Cartão de Crédito</option>
+                    <option value="DEBIT">Débito</option>
+                    <option value="CASH">Dinheiro</option>
+                    <option value="PIX">Pix</option>
+                </select>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" (click)="closeTransactionModal()">Cancelar</button>
+            <button class="btn-save" (click)="saveTransaction()">Salvar</button>
+        </div>
+    </div>
+</div>

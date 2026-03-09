@@ -1,0 +1,55 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="brand">
+      <div class="logo"></div>
+      <h1>PlannerEasy</h1>
+    </div>
+
+
+    <p class="subtitle">Entrar na sua conta.</p>
+
+    <form class="auth-form" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" [(ngModel)]="credentials.email" placeholder="Enter your email"
+          required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" name="password" [(ngModel)]="credentials.password" placeholder="••••••••"
+          required />
+      </div>
+
+      <div *ngIf="errorMessage" class="error-message" style="color: #ef4444; font-size: 0.9rem; margin-top: 0.5rem;">
+        {{ errorMessage }}
+      </div>
+
+      <div class="form-actions-row">
+        <label class="checkbox-container">
+          <input type="checkbox" />
+          <span class="checkmark"></span>
+          Lembrar minha senha.
+        </label>
+        <a href="#" class="forgot-link">Esqueci minha senha?</a>
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="isLoading">
+        {{ isLoading ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      <p>Não tem uma conta? <a routerLink="/register">Registre-se grátis</a></p>
+    </div>
+  </div>
+
+  <div class="auth-illustration">
+    <div class="glass-orb orb-1"></div>
+    <div class="glass-orb orb-2"></div>
+    <div class="glass-panel">
+      <h3>Assuma o controle das suas finanças.</h3>
+      <p>Organize, planeje e alcance seus objetivos com nossas ferramentas premium.</p>
+    </div>
+  </div>
+</div>
